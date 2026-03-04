@@ -56,8 +56,6 @@ cmake -B build/android ^
 cmake --build build/android
 ```
 
-`<NDK>` is typically `C:\Program Files\Unity\Hub\Editor\6000.2.6f2\Editor\Data\PlaybackEngines\AndroidPlayer\NDK`
-
 **Why `ANDROID_STL=none`:** NDK r26 with NMake emits `-static-libstdc++` instead of properly linking `libc++_static.a`, which leaves `std::__ndk1::*` symbols unresolved against OpenCV's static libs. The CMakeLists works around this by linking `libc++_static.a` and `libc++abi.a` directly from the sysroot. The correct triple (`aarch64-linux-android`) is derived by stripping `-none-` and the API suffix from `ANDROID_LLVM_TRIPLE`.
 
 ---
